@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La recette d'un hit</title>
+  <link rel="icon" type="image/x-icon" href="img/Spotify_logo_without_text.svg">
+  <!-- Script et link -->
+  <script src="src/dependancies/d3.min.js"></script>
+  <script src="src/dependancies/plotly-2.14.0.min.js"></script>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script type="module" src="src/index.js"></script>
+</head>
+
+<body>
+  <header>
+    <h2>Le top</h2>
+    <img src="img/Spotify_logo_without_text.svg" alt="Logo spotify">
+    <h2>Spotify</h2>
+    <h2>analysé par WALCZAK Alexis</h2>
+  </header>
+
+  <main>
+    <!-- SECTION 1 INTRO -->
+    <section>
+      <div id="intro" class="section-content">
+        <h1>Et si on trouvait la recette pour faire un hit ?</h1>
+        <p>Qu’est-ce qui fait le <b>succès d’un titre ?</b>
+          À partir d’un jeu de données répertoriant les <b>862 titres les plus écoutés de Spotify en 2023</b>,
+          décortiquons
+          ensemble leurs <b>caractéristiques</b> à travers une série de <b>datavisualisations</b>. L’objectif :
+          <b>comprendre</b> ce qui fait
+          leur <b>succès</b> et, peut-être, dégager la <b>recette du prochain hit planétaire</b>.
+          Bien sûr, la musique reste une affaire de <b>goût et d’émotion</b>, mais les <b>chiffres</b>, eux, ont
+          peut-être
+          quelques
+          <b>secrets à révéler</b>.
+        </p>
+        <img src="img/section_intro.jpg" alt="Foule en concert">
+      </div>
+
+      <div id="lienBDD" class="section-content">
+        <h2>Lien vers la BDD</h2>
+        <p>Le lien vers la base de données que nous allons utiliser juste <a
+            href="https://www.kaggle.com/datasets/nelgiriyewithana/top-spotify-songs-2023" target="_blank">ici</a>.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2 GENRES DATAVIZ-->
+    <section>
+      <div class="section-content">
+        <h2>Les genres représentés dans le top</h2>
+        <div id="conteneur_plot">
+          <!-- élément HTML pour affichage du graphique -->
+          <div id="plot1"></div>
+        </div>
+        <p>Nous constatons que le top Spotify est largement dominé par des titres Pop contant 495 titres sur le total de
+          862. La Pop occupe donc une part de 57,4 % du top.</br></br>Notre recette :</br>&nbsp;&nbsp;&nbsp;- Genre :
+          Pop</p>
+      </div>
+    </section>
+
+    <!-- SECTION 3 GENRES GRAPHIQUE-->
+    <section>
+      <div class="section-content">
+        <h2>Les genres du top : DataViz travaillée graphiquement</h2>
+        <img src="img/Casque_audio.png">
+      </div>
+    </section>
+
+    <!-- SECTION 4 CARACTERISTIQUES DATAVIZ -->
+    <section>
+      <div class="section-content">
+        <h2>Analyse des caractéristiques de la Pop</h2>
+        <div id="conteneur_plot">
+          <!-- élément HTML pour affichage du graphique -->
+          <div id="plot2"></div>
+        </div>
+        <div id="conclusion">
+          <p>Nous avons ici plusieurs caractéristiques en pourcentage analysant la piste audio des musiques Pop. Nous
+            regroupons les titres par tranche de 10% de chaque caractéristiques et cumulons leur total de
+            streams.</br></br>Nous remarquons que plus le caractère dansant augmente, plus les streams augmentent
+            jusqu'à
+            une
+            limite de 80% de dansabilité, caractéristique importante pour définir la Pop.</br></br>Le taux d'énergie
+            ressemble à une courbe de Gauss avec un maximum à 70%.</br></br>La positivité n'a pas l'air d'influencer
+            énormément le nombre de streams malgré des pics vers les 50%, donc plutôt neutre, ni positif, ni
+            négatif.</br></br>Du côté de l'acoustique, une imposante part de streams représente les titres utilisant
+            beaucoup d'éléments électroniques (instruments de synthèse, modification de voix).</br></br>Une écrasante
+            majorité des
+            titres
+            du top contiennent beaucoup de paroles.</br></br>Peu de titres sont issus totalement de performance live.
+            Beaucoup de streams proviennent d'un caractère live autour des 10%.</br></br>La plupart des musiques pop
+            sont mélodieuses donc peu parlées. Le caractère parlé tend vers les 0%.</br></br>Notre recette
+            :</br>&nbsp;&nbsp;&nbsp;- Genre :
+            Pop</br></br>&nbsp;&nbsp;&nbsp;- Dansabilité : 80%</br>&nbsp;&nbsp;&nbsp;- Énergie :
+            70%</br>&nbsp;&nbsp;&nbsp;-
+            Positivité : 50%</br>&nbsp;&nbsp;&nbsp;- Acousticité : 0%</br>&nbsp;&nbsp;&nbsp;- Instrumentalité :
+            0%</br>&nbsp;&nbsp;&nbsp;- Présence de public live : 10%</br>&nbsp;&nbsp;&nbsp;- Paroles parlées : 0%
+          </p>
+          <div id="traitBaseline"></div>
+          </br>
+          <div id="parametre">
+            <p>Changer le paramètre :&nbsp;</p>
+            <select id="selection">
+              <option value="danceability_%">Dansabilité</option>
+              <option value="energy_%">Énergie</option>
+              <option value="valence_%">Positivité </option>
+              <option value="acousticness_%">Acousticité</option>
+              <option value="instrumentalness_%">Instrumentalité</option>
+              <option value="liveness_%">Présence de public live</option>
+              <option value="speechiness_%">Paroles parlées</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5 CARACTERISTIQUES GRAPHIQUE -->
+    <section>
+      <div class="section-content">
+        <h2>Analyse des caractéristiques de la Pop : DataViz travaillée graphiquement</h2>
+        <img src="img/Table-mixage.png">
+      </div>
+    </section>
+
+    <!-- SECTION 6 DATE -->
+    <section>
+      <div class="section-content">
+        <h2>Quel date de sortie choisir ?</h2>
+        <div id="conteneur_plot">
+          <!-- élément HTML pour affichage du graphique -->
+          <div id="plot3"></div>
+        </div>
+        <p>Nous constatons que la période de septembre à novembre semble idéale pour sortir les gros titres. Après
+          renseignement, il paraîtrait que les labels gardent les potentiels hits pour cette période stratégique. En
+          effet, situé après l'été et les festivals, cette période est marquée par un retour à la consommation de
+          musique sur les plateformes de streaming. De plus, un titre qui marche sur cette période sera un des premiers
+          mentionnés pour figurer dans les playlists de l'année et donc engranger encore plus de streams.</br></br>Notre
+          recette
+          :</br>&nbsp;&nbsp;&nbsp;- Genre :
+          Pop</br></br>&nbsp;&nbsp;&nbsp;- Dansabilité : 80%</br>&nbsp;&nbsp;&nbsp;- Énergie :
+          70%</br>&nbsp;&nbsp;&nbsp;-
+          Positivité : 50%</br>&nbsp;&nbsp;&nbsp;- Acousticité : 0%</br>&nbsp;&nbsp;&nbsp;- Instrumentalité :
+          0%</br>&nbsp;&nbsp;&nbsp;- Présence de public live : 10%</br>&nbsp;&nbsp;&nbsp;- Paroles parlées :
+          0%</br></br>&nbsp;&nbsp;&nbsp;- Date de sortie : Octobre
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 7 BPM -->
+    <section>
+      <div class="section-content">
+        <h2>Sur quel battement par minute allons-nous danser ?</h2>
+        <div id="conteneur_plot">
+          <!-- élément HTML pour affichage du graphique -->
+          <div id="plot4"></div>
+        </div>
+        <p>Il ne nous reste plus qu'à choisir le tempo de notre musique, la moyenne des streams des titres ayant un bpm
+          entre 170 et 180 est remarquable.</br></br>Notre
+          recette
+          :</br>&nbsp;&nbsp;&nbsp;- Genre :
+          Pop</br></br>&nbsp;&nbsp;&nbsp;- Dansabilité : 80%</br>&nbsp;&nbsp;&nbsp;- Énergie :
+          70%</br>&nbsp;&nbsp;&nbsp;-
+          Positivité : 50%</br>&nbsp;&nbsp;&nbsp;- Acousticité : 0%</br>&nbsp;&nbsp;&nbsp;- Instrumentalité :
+          0%</br>&nbsp;&nbsp;&nbsp;- Présence de public live : 10%</br>&nbsp;&nbsp;&nbsp;- Paroles parlées :
+          0%</br></br>&nbsp;&nbsp;&nbsp;- Date de sortie : Octobre</br></br>&nbsp;&nbsp;&nbsp;- BPM : 175
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 8 CONCLUSION -->
+    <section>
+      <div class="section-content">
+        <h2>Notre recette prend vie grâce à l'IA "Suno"</h2>
+        <p>Grâce à notre recette, nous connaissons les caractéristiques qui ont le plus de chance de générer beaucoup de
+          streams. Chat GPT m'a généré des paroles en s'inspirant du style des musiques Pop les plus streamées de la
+          base
+          de données. Ensuite, grâce à l'IA Suno qui génère des musiques, nous allons lui donner les paroles générées
+          ainsi que notre recette afin de créer le hit de demain (enfin à ne pas sortir avant septembre bien sûr).</p>
+        <h2>Résultat et conclusion</h2>
+        <div id="displayAudio">
+          <audio id="audio" src="song/Still_on_My_Mind-Voix_masculine.mp3" controls></audio>
+          <p>voix masculine</p>
+          <audio id="audio" src="song/Still_on_My_Mind-Voix_feminine.mp3" controls></audio>
+          <p>voix féminine</p>
+        </div>
+        <p>Le résultat est sympathique, je suis content. Cependant, il faut dire que la musique est un art et est donc
+          une science plutôt inexacte. Il est facile de dire qu'une caractéristique, qu'une métrique ne fonctionne pas,
+          mais il est très difficile d'énumérer toutes celles qui, au contraire, fonctionnent et sonnent bien, encore
+          moins
+          celle qui fonctionne le mieux comme ce que nous avons tenté de faire avec notre recette. D'autant plus, ce
+          travail viendrait à omettre la partie marketing derrière la carrière de chaque artiste ainsi que la promotion
+          de leurs projets et singles. Alors, oui, l'IA avec un bon prompt lui indiquant une recette idéale pour faire
+          une bonne musique peut produire, comme ici, un résultat passe-partout, mais avant qu'une musique IA vienne
+          trôner au sommet du Billboard, il faudra encore attendre. Cependant, je n'ai aucun doute que l'IA peut aider
+          dans la musique, même si le public est plutôt réticent, à en voir les accusations de paroles générées par IA
+          dont Taylor Swift a subi.
+        </p>
+        <h2>Les paroles de la musique</h2>
+        <div id="Paroles">
+          <h3>Still on my mind</h3>
+          <p>[Verse 1]</br>
+            3 AM, your name still glowing</br>
+            On my screen like I don’t know it</br>
+            Said we’re done but I still feel</br>
+            Every word you never meant</br>
+            </br>
+            [Pre-Chorus]</br>
+            I don’t miss you, I miss the way</br>
+            You looked at me when I tried to stay</br>
+            Tell myself I’m over you</br>
+            But the mirror says that’s not true</br>
+            </br>
+            [Chorus]</br>
+            You’re still on my mind, every night</br>
+            Even when I say I’m fine</br>
+            I’m moving on, yeah I pretend</br>
+            But you’re still there in my head</br>
+            Still on my mind</br>
+            </br>
+            [Verse 2]</br>
+            New songs, new nights, same feeling</br>
+            Different face but I’m still healing</br>
+            I don’t call but I almost do</br>
+            Every time the city feels like you</br>
+            </br>
+            [Pre-Chorus]</br>
+            I deleted every trace</br>
+            But your ghost knows every place</br>
+            </br>
+            [Chorus]</br>
+            You’re still on my mind, every night</br>
+            Even when I say I’m fine</br>
+            I’m moving on, yeah I pretend</br>
+            But you’re still there in my head</br>
+            Still on my mind</br>
+            </br>
+            [Bridge]</br>
+            Maybe love is just a scar</br>
+            That reminds us who we are</br>
+            If I fall, I’ll fall again</br>
+            Just don’t ask me when</br>
+            </br>
+            [Final Chorus]</br>
+            You’re still on my mind, that’s the truth</br>
+            Even when I’m someone new</br>
+            I let you go, I crossed the line</br>
+            But you’re still on my mind</br>
+            </br>
+            [Outro]</br>
+            Still on my mind…</br>
+            (Yeah, every time)</br>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9 REMERCIEMENT -->
+    <section>
+      <div class="section-content">
+        <h2>Merci !</h2>
+        <p>WALCZAK Alexis, Groupe Créa 1 FI</br>Semestre 3 : SAE303, Janvier 2026</p>
+      </div>
+    </section>
+  </main>
+
+</body>
+
+</html>
